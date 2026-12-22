@@ -684,6 +684,37 @@ If a cancelled drag should instead be reverted, put that logic in `onDragCancel`
 `onDragEnd`.
 
 
+### Drag and scale update positions no longer run one step ahead
+
+`DragUpdateEvent` and `ScaleUpdateEvent` took the pointer's current position (or the current focal
+point) as their start position, and added the delta to it once more for their end position. So
+`canvasStartPosition`, `localStartPosition` and `deviceStartPosition` were where the pointer is now,
+and the end positions were one step ahead of it.
+
+The start positions are now where the pointer was before the move, and the end positions are where
+it is now, as in `LongPressMoveUpdateEvent`. The deltas are unchanged. If you read a start position
+as the current position of the pointer, read the matching end position instead:
+
+```dart
+// Before
+@override
+void onDragUpdate(DragUpdateEvent event) {
+  super.onDragUpdate(event);
+  position = event.canvasStartPosition;
+}
+
+// After
+@override
+void onDragUpdate(DragUpdateEvent event) {
+  super.onDragUpdate(event);
+  position = event.canvasEndPosition;
+}
+```
+
+Code that already read the end positions now follows the pointer exactly, instead of one step ahead
+of it.
+
+
 ### `MultiDragDispatcher` removed
 
 The deprecated `MultiDragDispatcher` and `MultiDragDispatcherKey` aliases have been removed. Use
@@ -985,3 +1016,15 @@ As a consequence of this, a few things changed:
   `RenderableTiledMap.camera` only when the map is rendered outside of a game.
 - A `RenderableTiledMap` can only belong to one `TiledComponent`, since it is a child of the
   component. Constructing a second `TiledComponent` with the same map fails an assertion.
+
+
+### `flame_tiled` scales image layers and tile offsets
+
+When a map is loaded with a `destTileSize` that is different from the size of its tiles in Tiled,
+the images of image layers and the drawing offset of tilesets are now scaled together with the
+tiles. They used to keep their size in pixels, so they did not line up with the rest of the map like
+they do in Tiled.
+
+Maps that are loaded in their original tile size look the same as before. If you had resized an
+image, or changed an offset, to make up for the missing scale, restore the values that look right in
+Tiled.
