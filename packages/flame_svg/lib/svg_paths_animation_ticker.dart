@@ -4,7 +4,10 @@ import 'package:flame_svg/svg_paths_animation.dart';
 import 'package:flutter/foundation.dart' show listEquals, visibleForTesting;
 
 /// A helper class to make the [animation] tick.
-class SvgPathsAnimationTicker(final SvgPathsAnimation animation) {
+class SvgPathsAnimationTicker(
+  /// The animation to tick.
+  final SvgPathsAnimation animation,
+) {
   /// Create a ticker for the given [animation].
   this;
 

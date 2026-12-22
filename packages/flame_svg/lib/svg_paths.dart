@@ -213,7 +213,8 @@ class SvgPaths(String svg, {this.merge = true}) {
             skipDepth = 1;
           case .restore when skipDepth > 0:
             skipDepth--;
-          default:
+          case .path || .vertices || .saveLayer || .restore || .clip:
+          case .text || .image || .textPosition:
         }
         continue;
       }

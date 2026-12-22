@@ -24,8 +24,13 @@ class SvgPathsAnimationFrameData({
 /// A frame of an [SvgPathsAnimation]: the [svg] shown from [start], for
 /// [duration] seconds.
 class SvgPathsAnimationFrame(
+  /// The SVG paths of the frame.
   final SvgPaths svg, {
+
+  /// When the frame appears, in seconds.
   required final double start,
+
+  /// How long the frame lasts, in seconds.
   required final double duration,
 }) {
   /// Create from the [svg] of a frame, its [start] and [duration].
